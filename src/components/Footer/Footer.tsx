@@ -86,7 +86,7 @@ export default function Footer() {
           <p className="text-white/40 text-xs">
             {t('footer.copyright', { year: 2026 })}
           </p>
-          <p className="text-white/30 text-xs">
+          <p className="text-white/40 text-xs text-center sm:text-right sm:max-w-md">
             {t('footer.nonprofit')}
           </p>
         </div>

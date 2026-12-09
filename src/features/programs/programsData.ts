@@ -5,7 +5,7 @@ export const PROGRAMS: Program[] = [
     id: 'pathway-abroad',
     title: 'Pathway Abroad',
     description:
-      'World-class education and community support for internationally trained nurses seeking license validation in the U.S. and Canada.',
+      'World-class education and community support for internationally trained nurses seeking license validation in the U.S.',
     ctaLabel: 'Learn More',
     ctaTo: '/programs',
   },
@@ -23,7 +23,7 @@ export const MISSION_QUADRANTS: QuadrantItem[] = [
   {
     id: 'who-we-serve',
     heading: 'Who We Serve',
-    body: 'Internationally educated nurses seeking U.S. or Canadian RN licensure, and nursing students in low-income countries who need educational support to reach their potential.',
+    body: 'Internationally educated nurses seeking U.S. RN licensure, and nursing students in low-income countries who need educational support to reach their potential.',
   },
   {
     id: 'what-we-do',

@@ -32,7 +32,7 @@ export const en = {
     navigation: 'Navigation',
     connect: 'Connect',
     copyright: '© {{year}} Global Nursing Foundation. All rights reserved.',
-    nonprofit: '501(c)(3) nonprofit organization',
+    nonprofit: 'Global Nursing Foundation is a nonprofit initiative currently being established; application for 501(c)(3) tax-exempt status with the Internal Revenue Service (IRS) is underway.',
     navigationAria: 'Footer navigation',
   },
   home: {
@@ -78,7 +78,7 @@ export const en = {
       quadrants: {
         whoWeServe: {
           heading: 'Who We Serve',
-          body: 'Internationally educated nurses seeking U.S. or Canadian RN licensure, and nursing students in low-income countries who need educational support to reach their potential.',
+          body: 'Internationally educated nurses seeking U.S. RN licensure, and nursing students in low-income countries who need educational support to reach their potential.',
         },
         whatWeDo: {
           heading: 'What We Do',
@@ -100,7 +100,7 @@ export const en = {
       pathwayAbroad: {
         title: 'Pathway Abroad',
         description:
-          'World-class education and community support for internationally trained nurses seeking license validation in the U.S. and Canada.',
+          'World-class education and community support for internationally trained nurses seeking license validation in the U.S.',
       },
       inCountryGrowth: {
         title: 'In-Country Growth',
@@ -121,11 +121,9 @@ export const en = {
       eyebrow: 'Founder Story',
       title: 'Built by someone who walked this path',
       paragraph1:
-        'Sabrina Elias left Brazil with a nursing degree, clinical experience, and a desire to practice in the United States. She began the validation process — and stopped, just short of completion.',
+        'Sabrina Elias left Brazil with a nursing degree, clinical experience, and a desire to practice in the United States. She began the validation process — and, overwhelmed by it, stopped just short of completion.',
       paragraph2:
-        'Fifteen years later, she returned to finish what she started. This time, she earned her PhD from Johns Hopkins. Her MSN and BSN from the University of São Paulo, and her RN licensure in Maryland. Her clinical and research career has spanned WHO, NIH, and MedStar Health.',
-      paragraph3:
-        'What she learned along the way — about the process, the obstacles, and the absence of real support — became the blueprint for GNF.',
+        'Fifteen years later, she returned to finish what she started. She learned along the way — about the process, the obstacles, and the absence of real support — and these became the blueprint for GNF.',
       quote:
         '"I began the Global Nursing Foundation to empower other nurses to create their own destiny, both at home and abroad. Let\'s walk this path together."',
       quoteAttribution: '— Sabrina Elias, PhD, MSN, RN · Founder & Executive Director',
@@ -135,7 +133,7 @@ export const en = {
       eyebrow: 'The Founding Team',
       title: 'Meet the people behind GNF',
       subtitle:
-        'Six founding members with backgrounds in nursing, education, law, technology, and international mobility — united by a shared mission.',
+        'Six founding members with backgrounds in nursing, education, technology, and international mobility — united by a shared mission.',
       members: {
         sabrinaElias: {
           title: 'Founder & Executive Director',
@@ -263,7 +261,7 @@ export const en = {
         postBoard: {
           label: 'Post-Board',
           items: {
-            visaPathway: { text: 'Visa pathway', note: 'EB-3 Schedule A · TN CA/MX' },
+            visaPathway: { text: 'Visa pathway', note: 'EB-3 Schedule A · TN MX' },
             employerSponsorship: { text: 'Secure employer sponsorship', note: 'Before visa filing' },
             resumeInterview: { text: 'Resume + interview prep' },
             nlcPlanning: { text: 'NLC planning', note: 'Multi-state practice options' },

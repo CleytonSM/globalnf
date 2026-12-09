@@ -34,7 +34,7 @@ export const pt: TranslationDictionary = {
     navigation: 'Navegação',
     connect: 'Conectar',
     copyright: '© {{year}} Global Nursing Foundation. Todos os direitos reservados.',
-    nonprofit: 'Organização sem fins lucrativos 501(c)(3)',
+    nonprofit: 'A Global Nursing Foundation é uma iniciativa sem fins lucrativos em fase de constituição; o pedido de isenção fiscal 501(c)(3) junto ao Internal Revenue Service (IRS) está em andamento.',
     navigationAria: 'Navegação do rodapé',
   },
   home: {
@@ -80,7 +80,7 @@ export const pt: TranslationDictionary = {
       quadrants: {
         whoWeServe: {
           heading: 'Quem Atendemos',
-          body: 'Enfermeiros formados internacionalmente que buscam licença de enfermeiro nos EUA ou no Canadá, e estudantes de enfermagem em países de baixa renda que precisam de apoio educacional para alcançar seu potencial.',
+          body: 'Enfermeiros formados internacionalmente que buscam licença de enfermeiro nos EUA, e estudantes de enfermagem em países de baixa renda que precisam de apoio educacional para alcançar seu potencial.',
         },
         whatWeDo: {
           heading: 'O Que Fazemos',
@@ -102,7 +102,7 @@ export const pt: TranslationDictionary = {
       pathwayAbroad: {
         title: 'Caminho para o Exterior',
         description:
-          'Educação de classe mundial e apoio comunitário para enfermeiros formados internacionalmente que buscam validação de licença nos EUA e no Canadá.',
+          'Educação de classe mundial e apoio comunitário para enfermeiros formados internacionalmente que buscam validação de licença nos EUA.',
       },
       inCountryGrowth: {
         title: 'Crescimento no País',
@@ -123,11 +123,9 @@ export const pt: TranslationDictionary = {
       eyebrow: 'História da Fundadora',
       title: 'Construída por alguém que percorreu este caminho',
       paragraph1:
-        'Sabrina Elias deixou o Brasil com diploma em enfermagem, experiência clínica e o desejo de exercer a profissão nos Estados Unidos. Ela iniciou o processo de validação — e parou, pouco antes de concluir.',
+        'Sabrina Elias deixou o Brasil com diploma em enfermagem, experiência clínica e o desejo de exercer a profissão nos Estados Unidos. Ela iniciou o processo de validação — e, sobrecarregada por ele, parou pouco antes de concluir.',
       paragraph2:
-        'Quinze anos depois, ela voltou para terminar o que havia começado. Desta vez, obteve seu PhD pela Johns Hopkins, seu MSN e BSN pela Universidade de São Paulo, e sua licença de enfermeira em Maryland. Sua carreira clínica e de pesquisa passou pela OMS, NIH e MedStar Health.',
-      paragraph3:
-        'O que ela aprendeu ao longo do caminho — sobre o processo, os obstáculos e a ausência de apoio real — tornou-se o plano da GNF.',
+        'Quinze anos depois, ela voltou para terminar o que havia começado. Ela aprendeu ao longo do caminho — sobre o processo, os obstáculos e a ausência de apoio real — e isso se tornou o plano da GNF.',
       quote:
         '"Criei a Global Nursing Foundation para capacitar outros enfermeiros a criarem seu próprio destino, em casa e no exterior. Vamos percorrer este caminho juntos."',
       quoteAttribution: '— Sabrina Elias, PhD, MSN, RN · Fundadora e Diretora Executiva',
@@ -137,7 +135,7 @@ export const pt: TranslationDictionary = {
       eyebrow: 'A Equipe Fundadora',
       title: 'Conheça as pessoas por trás da GNF',
       subtitle:
-        'Seis membros fundadores com formação em enfermagem, educação, direito, tecnologia e mobilidade internacional — unidos por uma missão compartilhada.',
+        'Seis membros fundadores com formação em enfermagem, educação, tecnologia e mobilidade internacional — unidos por uma missão compartilhada.',
       members: {
         sabrinaElias: {
           title: 'Fundadora e Diretora Executiva',
@@ -265,7 +263,7 @@ export const pt: TranslationDictionary = {
         postBoard: {
           label: 'Pós-Board',
           items: {
-            visaPathway: { text: 'Via de visto', note: 'EB-3 Schedule A · TN CA/MX' },
+            visaPathway: { text: 'Via de visto', note: 'EB-3 Schedule A · TN MX' },
             employerSponsorship: { text: 'Garantir patrocínio de empregador', note: 'Antes do pedido de visto' },
             resumeInterview: { text: 'Currículo + preparação para entrevista' },
             nlcPlanning: { text: 'Planejamento NLC', note: 'Opções de prática em vários estados' },

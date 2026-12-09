@@ -47,7 +47,6 @@ function FounderStorySection() {
             >
               <p>{t('about.founder.paragraph1')}</p>
               <p>{t('about.founder.paragraph2')}</p>
-              <p>{t('about.founder.paragraph3')}</p>
             </motion.div>
 
             <motion.blockquote
