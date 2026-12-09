@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Check, Copy, Info } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import heroBg from '../assets/hero_background3.webm'
+import paypalQr from '../assets/paypal_qr.webp'
 import zelleQr from '../assets/zelle_qr.webp'
 import FadeIn from '../components/FadeIn/FadeIn'
 import SectionHeader from '../components/SectionHeader/SectionHeader'
@@ -85,16 +86,6 @@ function GiveSection() {
                 title={t('donate.give.title')}
               />
               <p className="text-dark/70 leading-relaxed">{t('donate.give.paragraph')}</p>
-              <div
-                className="mt-6 flex items-start gap-3 border-l-4 border-brand bg-brand/5 rounded-r-lg px-4 py-3"
-                role="note"
-              >
-                <Info className="w-5 h-5 shrink-0 text-brand mt-0.5" aria-hidden="true" />
-                <p className="text-sm text-navy leading-relaxed">
-                  <span className="font-bold">{t('donate.give.disclaimerTitle')}: </span>
-                  {t('donate.give.disclaimer')}
-                </p>
-              </div>
               <ol className="mt-8 space-y-5">
                 {GIVING_STEPS.map((step, index) => (
                   <li key={step} className="flex items-start gap-4">
@@ -115,29 +106,60 @@ function GiveSection() {
             </div>
           </FadeIn>
           <FadeIn delay={0.15}>
-            <figure className="mx-auto w-full max-w-xs text-center">
-              <div className="relative p-6">
-                <span className="absolute left-0 top-0 w-7 h-7 border-l-2 border-t-2 border-brand rounded-tl-md" aria-hidden="true" />
-                <span className="absolute right-0 top-0 w-7 h-7 border-r-2 border-t-2 border-brand rounded-tr-md" aria-hidden="true" />
-                <span className="absolute left-0 bottom-0 w-7 h-7 border-l-2 border-b-2 border-brand rounded-bl-md" aria-hidden="true" />
-                <span className="absolute right-0 bottom-0 w-7 h-7 border-r-2 border-b-2 border-brand rounded-br-md" aria-hidden="true" />
-                <img
-                  src={zelleQr}
-                  alt={t('donate.give.qrAlt')}
-                  className="block w-full h-auto mix-blend-multiply"
-                />
+            <div>
+              <div
+                className="flex items-start gap-3 border-l-4 border-brand bg-brand/5 rounded-r-lg px-4 py-3"
+                role="note"
+              >
+                <Info className="w-5 h-5 shrink-0 text-brand mt-0.5" aria-hidden="true" />
+                <div className="text-sm text-navy leading-relaxed space-y-2">
+                  <p>
+                    <span className="font-bold">{t('donate.give.disclaimerTitle')}: </span>
+                    {t('donate.give.disclaimer')}
+                  </p>
+                  <p>{t('donate.give.disclaimerSoon')}</p>
+                </div>
               </div>
-              <figcaption className="mt-5">
-                <p className="font-display font-bold text-navy">{t('donate.give.scan')}</p>
-                <p className="text-muted text-sm mt-1">Zelle® · Sabrina Elias</p>
-                <p className="text-muted text-sm mt-4">{t('donate.give.phoneLabel')}</p>
-                <CopyPhone />
-              </figcaption>
-            </figure>
+              <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-10 sm:gap-6">
+                <QrCard src={zelleQr} alt={t('donate.give.qrAlt')} caption={t('donate.give.scan')}>
+                  <p className="text-muted text-sm mt-1">Zelle® · Sabrina Elias</p>
+                  <p className="text-muted text-sm mt-4">{t('donate.give.phoneLabel')}</p>
+                  <CopyPhone />
+                </QrCard>
+                <QrCard src={paypalQr} alt={t('donate.give.paypalQrAlt')} caption={t('donate.give.scanPaypal')}>
+                  <p className="text-muted text-sm mt-1">PayPal</p>
+                </QrCard>
+              </div>
+            </div>
           </FadeIn>
         </div>
       </div>
     </section>
+  )
+}
+
+type QrCardProps = {
+  src: string
+  alt: string
+  caption: string
+  children?: React.ReactNode
+}
+
+function QrCard({ src, alt, caption, children }: QrCardProps) {
+  return (
+    <figure className="mx-auto w-full max-w-[15rem] text-center">
+      <div className="relative p-5">
+        <span className="absolute left-0 top-0 w-6 h-6 border-l-2 border-t-2 border-brand rounded-tl-md" aria-hidden="true" />
+        <span className="absolute right-0 top-0 w-6 h-6 border-r-2 border-t-2 border-brand rounded-tr-md" aria-hidden="true" />
+        <span className="absolute left-0 bottom-0 w-6 h-6 border-l-2 border-b-2 border-brand rounded-bl-md" aria-hidden="true" />
+        <span className="absolute right-0 bottom-0 w-6 h-6 border-r-2 border-b-2 border-brand rounded-br-md" aria-hidden="true" />
+        <img src={src} alt={alt} className="block w-full h-auto mix-blend-multiply" />
+      </div>
+      <figcaption className="mt-5">
+        <p className="font-display font-bold text-navy">{caption}</p>
+        {children}
+      </figcaption>
+    </figure>
   )
 }
 
