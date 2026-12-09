@@ -410,7 +410,7 @@ export const pt: TranslationDictionary = {
       title: 'Doe com Zelle® ou PayPal',
       paragraph: 'As doações são enviadas pelo Zelle®, direto do aplicativo do seu banco, ou pelo PayPal, para Sabrina Elias.',
       disclaimerTitle: 'Importante',
-      disclaimer: 'As doações enviadas por esta página vão diretamente para mim, Sabrina Elias, como um presente pessoal. Elas não são feitas para a Global Nursing Foundation, que ainda não está legalmente apta a receber doações.',
+      disclaimer: 'As doações enviadas por esta página vão diretamente para Sabrina Elias, como um presente pessoal. Elas não são feitas para a Global Nursing Foundation, que ainda não está legalmente apta a receber doações.',
       disclaimerSoon: 'A opção de doar para a Fundação estará disponível em um mês.',
       steps: {
         open: {
@@ -435,8 +435,8 @@ export const pt: TranslationDictionary = {
       paypalQrAlt: 'QR code do PayPal para enviar uma doação a Sabrina Elias',
     },
     uses: {
-      eyebrow: 'Sobre a GNF',
-      title: 'O que a GNF está construindo',
+      eyebrow: 'A GNF está construindo',
+      title: 'O que você está financiando?',
       subtitle: 'O trabalho da GNF se apoia em dois pilares.',
       first: 'Primeiro Pilar',
       second: 'Segundo Pilar',

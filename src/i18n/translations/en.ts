@@ -408,7 +408,7 @@ export const en = {
       title: 'Give with Zelle® or PayPal',
       paragraph: 'Gifts are sent through Zelle®, straight from your banking app, or through PayPal, to Sabrina Elias.',
       disclaimerTitle: 'Important',
-      disclaimer: 'Donations sent through this page go directly to me, Sabrina Elias, as a personal gift. They are not made to Global Nursing Foundation, which is not yet legally able to receive donations.',
+      disclaimer: 'Donations sent through this page go directly to Sabrina Elias, as a personal gift. They are not made to Global Nursing Foundation, which is not yet legally able to receive donations.',
       disclaimerSoon: 'The option to donate to the Foundation will be available in a month.',
       steps: {
         open: {
@@ -433,8 +433,8 @@ export const en = {
       paypalQrAlt: 'PayPal QR code to send a gift to Sabrina Elias',
     },
     uses: {
-      eyebrow: 'About GNF',
-      title: 'What GNF is building',
+      eyebrow: "GNF's building",
+      title: 'What are you funding?',
       subtitle: "GNF's work rests on two pillars.",
       first: 'First Pillar',
       second: 'Second Pillar',
