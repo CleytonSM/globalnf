@@ -302,10 +302,6 @@ export const es: TranslationDictionary = {
           label: 'Becas educativas',
           desc: 'Financiamiento directo para estudiantes de enfermería en países de bajos ingresos',
         },
-        programDevelopment: {
-          label: 'Desarrollo de programas',
-          desc: 'Construcción de currículo y herramientas para escuelas de enfermería locales',
-        },
         missionFunded: {
           label: 'Financiado por la misión',
           desc: 'Sostenido por los ingresos de los programas de licencia en EE. UU. de GNF',
@@ -401,12 +397,6 @@ export const es: TranslationDictionary = {
         floReply:
           'Normalmente de 3 a 6 meses desde la solicitud hasta el certificado. Puedo guiarte exactamente sobre qué preparar para evitar retrasos comunes. ¿Listo para empezar?',
       },
-    },
-    social: {
-      eyebrow: 'Mantente Conectado',
-      title: 'Sigue a GNF',
-      subtitle:
-        'Recibe actualizaciones sobre el lanzamiento de la comunidad, noticias de programas y recursos para enfermeros formados internacionalmente.',
     },
   },
   donate: {

@@ -300,10 +300,6 @@ export const en = {
           label: 'Education grants',
           desc: 'Direct funding for nursing students in low-income countries',
         },
-        programDevelopment: {
-          label: 'Program development',
-          desc: 'Building curriculum and tools for local nursing schools',
-        },
         missionFunded: {
           label: 'Mission-funded',
           desc: 'Sustained by revenue from GNF\'s U.S. licensure programs',
@@ -399,12 +395,6 @@ export const en = {
         floReply:
           'Typically 3–6 months from application to certificate. I can walk you through exactly what to prepare to avoid common delays. Ready to start?',
       },
-    },
-    social: {
-      eyebrow: 'Stay Connected',
-      title: 'Follow GNF',
-      subtitle:
-        'Get updates on community launch, program news, and resources for internationally educated nurses.',
     },
   },
   donate: {

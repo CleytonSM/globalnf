@@ -302,10 +302,6 @@ export const pt: TranslationDictionary = {
           label: 'Bolsas de educação',
           desc: 'Financiamento direto para estudantes de enfermagem em países de baixa renda',
         },
-        programDevelopment: {
-          label: 'Desenvolvimento de programas',
-          desc: 'Construção de currículo e ferramentas para escolas de enfermagem locais',
-        },
         missionFunded: {
           label: 'Financiado pela missão',
           desc: 'Sustentado pela receita dos programas de licenciamento nos EUA da GNF',
@@ -401,12 +397,6 @@ export const pt: TranslationDictionary = {
         floReply:
           'Normalmente de 3 a 6 meses da inscrição ao certificado. Posso orientá-lo exatamente sobre o que preparar para evitar atrasos comuns. Pronto para começar?',
       },
-    },
-    social: {
-      eyebrow: 'Fique Conectado',
-      title: 'Siga a GNF',
-      subtitle:
-        'Receba atualizações sobre o lançamento da comunidade, notícias dos programas e recursos para enfermeiros formados internacionalmente.',
     },
   },
   donate: {

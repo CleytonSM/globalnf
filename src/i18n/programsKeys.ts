@@ -15,7 +15,6 @@ export const ECOSYSTEM_FEATURE_KEYS = {
 
 export const IN_COUNTRY_HIGHLIGHT_KEYS = {
   educationGrants: 'educationGrants',
-  programDevelopment: 'programDevelopment',
   missionFunded: 'missionFunded',
 } as const
 

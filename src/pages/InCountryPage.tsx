@@ -13,7 +13,6 @@ import type { TranslationKey } from '../i18n/types'
 
 const IN_COUNTRY_HIGHLIGHTS = [
   IN_COUNTRY_HIGHLIGHT_KEYS.educationGrants,
-  IN_COUNTRY_HIGHLIGHT_KEYS.programDevelopment,
   IN_COUNTRY_HIGHLIGHT_KEYS.missionFunded,
 ] as const
 

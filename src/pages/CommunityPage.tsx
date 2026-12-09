@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion'
 import { Handshake, Target, Bot } from 'lucide-react'
 import heroBg from '../assets/hero_background3.webm'
-import SocialIcon from '../components/SocialIcon/SocialIcon'
 import SectionHeader from '../components/SectionHeader/SectionHeader'
 import WaitlistForm from '../features/community/WaitlistForm'
 import FadeIn from '../components/FadeIn/FadeIn'
@@ -11,7 +10,6 @@ import {
   waitlistBenefitDescKey,
   waitlistBenefitLabelKey,
 } from '../i18n/programsKeys'
-import { SOCIAL_LINKS } from '../utils/constants'
 
 const stagger = (delay: number) => ({
   initial: { opacity: 0, y: 28 },
@@ -31,7 +29,6 @@ export default function CommunityPage() {
       <CommunityHeroSection />
       <WaitlistSection />
       <FloSection />
-      <SocialSection />
     </>
   )
 }
@@ -162,39 +159,4 @@ function FloSection() {
       </div>
     </section>
   )
-}
-
-function SocialSection() {
-  const { t } = useTranslation()
-
-  return (
-    <section className="py-20 bg-white">
-      <div className="max-w-4xl mx-auto px-6 md:px-12 text-center">
-        <FadeIn>
-          <SectionHeader
-            eyebrow={t('community.social.eyebrow')}
-            title={t('community.social.title')}
-            subtitle={t('community.social.subtitle')}
-          />
-        </FadeIn>
-        <FadeIn delay={0.1}>
-          <div className="flex flex-wrap justify-center gap-4">
-            {SOCIAL_LINKS.map(({ label, href, icon }) => (
-              <a
-                key={icon}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 px-6 py-3 rounded-xl border border-gray-200 text-navy hover:border-brand hover:text-brand transition-colors text-sm font-medium"
-              >
-                <SocialIcon name={icon} />
-                {label}
-              </a>
-            ))}
-          </div>
-        </FadeIn>
-      </div>
-    </section>
-  )
-}
-
+}
