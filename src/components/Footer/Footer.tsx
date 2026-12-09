@@ -43,6 +43,14 @@ export default function Footer() {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <Link
+                    to="/donate"
+                    className="text-white/70 hover:text-brand transition-colors text-sm"
+                  >
+                    {t('nav.donate')}
+                  </Link>
+                </li>
               </ul>
             </nav>
           </div>

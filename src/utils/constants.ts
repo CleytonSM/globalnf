@@ -6,6 +6,7 @@ export const NAV_LINKS = [
   { to: '/', labelKey: 'nav.home' },
   { to: '/about', labelKey: 'nav.about' },
   { to: '/programs', labelKey: 'nav.programs' },
+  { to: '/in-country', labelKey: 'nav.inCountry' },
   { to: '/community', labelKey: 'nav.community' },
 ] as const
 

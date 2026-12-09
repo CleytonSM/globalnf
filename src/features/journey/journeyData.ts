@@ -10,7 +10,6 @@ export const JOURNEY_COLUMNS: JourneyColumn[] = [
       { id: 'learningModules', text: '' },
       { id: 'peerCommunity', text: '', note: '' },
       { id: 'flo', text: '' },
-      { id: 'medicalTerminology', text: '' },
     ],
   },
   {

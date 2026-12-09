@@ -9,8 +9,10 @@ export const en = {
   nav: {
     home: 'Home',
     about: 'About',
-    programs: 'Programs',
-    community: 'Community',
+    programs: 'Abroad',
+    inCountry: 'In Country',
+    community: 'Resources',
+    donate: 'Donate',
     openMenu: 'Open navigation',
     closeMenu: 'Close navigation',
     main: 'Main navigation',
@@ -169,9 +171,47 @@ export const en = {
     },
   },
   programs: {
+    inCountryHero: {
+      eyebrow: 'Second Pillar',
+      title: 'In-Country Growth Program',
+      subtitle: 'Grants and programs that support nursing students\' education and development in low-income countries.',
+    },
+    inCountryJourney: {
+      eyebrow: 'The Full Journey',
+      title: 'In-Country Growth',
+      subtitle: 'From the first application to follow-up after graduation — how a grant moves from interest to impact.',
+      mapAria: 'In-country growth grant journey',
+      steps: {
+        application: {
+          label: 'Application',
+          text: 'Nursing students submit their grant application.',
+        },
+        selection: {
+          label: 'Selection',
+          text: 'We evaluate their application and make a decision on those we will fund.',
+        },
+        awards: {
+          label: 'Awards',
+          text: 'The selected nursing students receive the award via their educational institution.',
+        },
+        postAward: {
+          label: 'Post Award',
+          text: 'The students and educational institutions submit progress reports.',
+        },
+        employment: {
+          label: 'Employment',
+          text: 'Upon graduation, once the nurses start working, the employer and the nurse submit progress reports.',
+        },
+      },
+      phases: {
+        interest: 'Interest',
+        financialSupport: 'Financial Support',
+        followUp: 'Follow Up',
+      },
+    },
     hero: {
-      eyebrow: 'Programs',
-      title: 'The Full Journey',
+      eyebrow: 'First Pillar',
+      title: 'The Full Journey Abroad',
       subtitle: 'From your first question to your first U.S. paycheck — we walk every step with you.',
     },
     audience: {
@@ -192,7 +232,6 @@ export const en = {
             learningModules: { text: 'Learning modules' },
             peerCommunity: { text: 'Peer community', note: '20k member target' },
             flo: { text: 'AI Validation Assistant (Flo)' },
-            medicalTerminology: { text: 'Medical Terminology Course' },
           },
         },
         preProcess: {
@@ -246,7 +285,7 @@ export const en = {
           body: 'Answers process questions 24/7. Built directly into the community so help is always one message away.',
         },
         medicalTerminology: {
-          heading: 'Medical Terminology Course',
+          heading: 'Learning',
           body: 'Essential for non-English-speaking nurses entering U.S. clinical environments. Practical, focused, and self-paced.',
         },
       },
@@ -367,6 +406,46 @@ export const en = {
       title: 'Follow GNF',
       subtitle:
         'Get updates on community launch, program news, and resources for internationally educated nurses.',
+    },
+  },
+  donate: {
+    hero: {
+      eyebrow: 'Donate',
+      title: 'Fund a nurse\'s future',
+      subtitle: 'Your donation supports internationally educated nurses pursuing U.S. licensure, and funds nursing education grants in low-income countries.',
+    },
+    give: {
+      eyebrow: 'How to give',
+      title: 'Give with Zelle®',
+      paragraph: 'Gifts are sent through Zelle® straight from your banking app, to Sabrina Elias.',
+      disclaimerTitle: 'Important',
+      disclaimer: 'This gift goes to Sabrina Elias personally, not to the Global Nursing Foundation. The QR code on this page sends money to her Zelle® account.',
+      steps: {
+        open: {
+          title: 'Open Zelle®',
+          text: 'Find it inside your bank\'s app.',
+        },
+        scan: {
+          title: 'Scan the code',
+          text: 'Choose “Send money”, then scan the QR code on this page.',
+        },
+        send: {
+          title: 'Confirm and send',
+          text: 'Check that the recipient is Sabrina Elias, choose your amount and send your gift.',
+        },
+      },
+      scan: 'Scan to give',
+      phoneLabel: 'Or send using her phone number',
+      copyPhone: 'Copy phone number',
+      phoneCopied: 'Phone number copied',
+      qrAlt: 'Zelle® QR code to send a gift to Sabrina Elias',
+    },
+    uses: {
+      eyebrow: 'About GNF',
+      title: 'What GNF is building',
+      subtitle: "GNF's work rests on two pillars.",
+      first: 'First Pillar',
+      second: 'Second Pillar',
     },
   },
 } as const

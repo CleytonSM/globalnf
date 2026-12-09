@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import SectionHeader from '../components/SectionHeader/SectionHeader'
 import FadeIn from '../components/FadeIn/FadeIn'
 import { TEAM_MEMBERS } from '../features/team/teamData'
+import founderStoryPhoto from '../assets/founder_story.webp'
 import { useTranslation } from '../hooks/useTranslation'
 import { teamBioKey, teamPhotoAltKey, teamTitleKey } from '../i18n/aboutKeys'
 
@@ -65,7 +66,7 @@ function FounderStorySection() {
           <motion.div className="flex justify-center" {...stagger(0.5)}>
             <div className="w-80 h-96 rounded-2xl overflow-hidden border border-white/20">
               <img
-                src={TEAM_MEMBERS.find((m) => m.id === 'sabrina-elias')!.photo}
+                src={founderStoryPhoto}
                 alt={t('about.founder.photoAlt')}
                 className="w-full h-full object-cover"
               />

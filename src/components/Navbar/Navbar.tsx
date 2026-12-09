@@ -77,16 +77,18 @@ export default function Navbar() {
         {/* Desktop CTA */}
         <div className="hidden md:flex items-center gap-2">
           <LanguageSwitcher variant="desktop" isScrolled={isScrolled} />
-          <Button
-            variant="ghost"
-            size="sm"
+          <Link
+            to="/donate"
             className={cn(
-              'rounded-full',
-              !isScrolled && 'text-white border-white/40 hover:bg-white/10 hover:text-white hover:border-white/60',
+              'inline-flex items-center justify-center rounded-full border px-4 py-2 text-sm transition-all duration-200',
+              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-navy',
+              isScrolled
+                ? 'bg-transparent text-navy border-navy hover:bg-navy hover:text-white'
+                : 'text-white border-white/40 hover:bg-white/10 hover:text-white hover:border-white/60',
             )}
           >
-            {t('common.login')}
-          </Button>
+            {t('nav.donate')}
+          </Link>
           <Button variant="primary" size="sm" className="rounded-full">
             {t('common.getStarted')}
           </Button>
@@ -147,9 +149,13 @@ export default function Navbar() {
           </nav>
 
           <div className="mt-4 pt-4 border-t border-gray-200/60 flex flex-col gap-2">
-            <Button variant="ghost" size="md" className="w-full rounded-2xl">
-              {t('common.login')}
-            </Button>
+            <Link
+              to="/donate"
+              onClick={handleMobileClose}
+              className="inline-flex w-full items-center justify-center rounded-2xl border border-navy px-6 py-3 text-sm font-semibold text-navy transition-all duration-200 hover:bg-navy hover:text-white"
+            >
+              {t('nav.donate')}
+            </Link>
             <Button variant="primary" size="md" className="w-full rounded-2xl">
               {t('common.getStarted')}
             </Button>

@@ -11,8 +11,10 @@ export const pt: TranslationDictionary = {
   nav: {
     home: 'Início',
     about: 'Sobre',
-    programs: 'Programas',
-    community: 'Comunidade',
+    programs: 'Exterior',
+    inCountry: 'No País',
+    community: 'Recursos',
+    donate: 'Doar',
     openMenu: 'Abrir navegação',
     closeMenu: 'Fechar navegação',
     main: 'Navegação principal',
@@ -171,9 +173,47 @@ export const pt: TranslationDictionary = {
     },
   },
   programs: {
+    inCountryHero: {
+      eyebrow: 'Segundo Pilar',
+      title: 'Programa de Crescimento no País',
+      subtitle: 'Bolsas e programas que apoiam a educação e o desenvolvimento de estudantes de enfermagem em países de baixa renda.',
+    },
+    inCountryJourney: {
+      eyebrow: 'A Jornada Completa',
+      title: 'Crescimento no País',
+      subtitle: 'Da primeira inscrição ao acompanhamento após a formatura — como uma bolsa vai do interesse ao impacto.',
+      mapAria: 'Jornada da bolsa de crescimento no país',
+      steps: {
+        application: {
+          label: 'Inscrição',
+          text: 'Estudantes de enfermagem enviam sua inscrição para a bolsa.',
+        },
+        selection: {
+          label: 'Seleção',
+          text: 'Avaliamos as inscrições e decidimos quais serão financiadas.',
+        },
+        awards: {
+          label: 'Premiação',
+          text: 'Os estudantes selecionados recebem a bolsa por meio de sua instituição de ensino.',
+        },
+        postAward: {
+          label: 'Pós-Premiação',
+          text: 'Os estudantes e as instituições de ensino enviam relatórios de progresso.',
+        },
+        employment: {
+          label: 'Emprego',
+          text: 'Após a formatura, quando os enfermeiros começam a trabalhar, o empregador e o enfermeiro enviam relatórios de progresso.',
+        },
+      },
+      phases: {
+        interest: 'Interesse',
+        financialSupport: 'Apoio Financeiro',
+        followUp: 'Acompanhamento',
+      },
+    },
     hero: {
-      eyebrow: 'Programas',
-      title: 'A Jornada Completa',
+      eyebrow: 'Primeiro Pilar',
+      title: 'A Jornada Completa no Exterior',
       subtitle: 'Da sua primeira dúvida ao seu primeiro salário nos EUA — caminhamos cada etapa com você.',
     },
     audience: {
@@ -194,7 +234,6 @@ export const pt: TranslationDictionary = {
             learningModules: { text: 'Módulos de aprendizado' },
             peerCommunity: { text: 'Comunidade entre pares', note: 'Meta de 20 mil membros' },
             flo: { text: 'Assistente de Validação com IA (Flo)' },
-            medicalTerminology: { text: 'Curso de Terminologia Médica' },
           },
         },
         preProcess: {
@@ -248,7 +287,7 @@ export const pt: TranslationDictionary = {
           body: 'Responde perguntas sobre o processo 24/7. Integrada diretamente à comunidade para que a ajuda esteja sempre a uma mensagem de distância.',
         },
         medicalTerminology: {
-          heading: 'Curso de Terminologia Médica',
+          heading: 'Aprendizado',
           body: 'Essencial para enfermeiros não falantes de inglês que entram em ambientes clínicos nos EUA. Prático, focado e no seu ritmo.',
         },
       },
@@ -369,6 +408,46 @@ export const pt: TranslationDictionary = {
       title: 'Siga a GNF',
       subtitle:
         'Receba atualizações sobre o lançamento da comunidade, notícias dos programas e recursos para enfermeiros formados internacionalmente.',
+    },
+  },
+  donate: {
+    hero: {
+      eyebrow: 'Doar',
+      title: 'Financie o futuro de um enfermeiro',
+      subtitle: 'Sua doação apoia enfermeiros formados no exterior que buscam a licença nos EUA e financia bolsas de educação em enfermagem em países de baixa renda.',
+    },
+    give: {
+      eyebrow: 'Como doar',
+      title: 'Doe com o Zelle®',
+      paragraph: 'As doações são enviadas pelo Zelle®, direto do aplicativo do seu banco, para Sabrina Elias.',
+      disclaimerTitle: 'Importante',
+      disclaimer: 'Esta doação vai para Sabrina Elias, pessoalmente, e não para a Global Nursing Foundation. O QR code desta página envia o dinheiro para a conta Zelle® dela.',
+      steps: {
+        open: {
+          title: 'Abra o Zelle®',
+          text: 'Encontre-o no aplicativo do seu banco.',
+        },
+        scan: {
+          title: 'Escaneie o código',
+          text: 'Escolha “Enviar dinheiro” e escaneie o QR code desta página.',
+        },
+        send: {
+          title: 'Confirme e envie',
+          text: 'Confira que o destinatário é Sabrina Elias, escolha o valor e envie sua doação.',
+        },
+      },
+      scan: 'Escaneie para doar',
+      phoneLabel: 'Ou envie usando o número de telefone dela',
+      copyPhone: 'Copiar número de telefone',
+      phoneCopied: 'Número de telefone copiado',
+      qrAlt: 'QR code do Zelle® para enviar uma doação a Sabrina Elias',
+    },
+    uses: {
+      eyebrow: 'Sobre a GNF',
+      title: 'O que a GNF está construindo',
+      subtitle: 'O trabalho da GNF se apoia em dois pilares.',
+      first: 'Primeiro Pilar',
+      second: 'Segundo Pilar',
     },
   },
 }

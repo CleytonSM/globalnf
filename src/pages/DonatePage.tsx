@@ -1,25 +1,22 @@
-import { useState } from 'react'
-import { motion } from 'framer-motion'
-import { useForm } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { z } from 'zod'
-import Button from '../components/Button/Button'
-import SectionHeader from '../components/SectionHeader/SectionHeader'
+import { useEffect, useRef, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { Check, Copy, Info } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import heroBg from '../assets/hero_background3.webm'
+import zelleQr from '../assets/zelle_qr.webp'
 import FadeIn from '../components/FadeIn/FadeIn'
-import { cn } from '../utils/cn'
+import SectionHeader from '../components/SectionHeader/SectionHeader'
+import { useTranslation } from '../hooks/useTranslation'
+import type { TranslationKey } from '../i18n/types'
 
-const PRESET_AMOUNTS = [25, 50, 100, 250, 500] as const
+const PHONE_NUMBER = '+1 (202) 375-8493'
 
-const donationSchema = z.object({
-  amount: z.number().min(1, 'Minimum donation is $1'),
-  firstName: z.string().min(1, 'First name is required'),
-  lastName: z.string().min(1, 'Last name is required'),
-  email: z.string().email('Enter a valid email address'),
-  isMonthly: z.boolean(),
-  message: z.string().optional(),
-})
+const GIVING_STEPS = ['open', 'scan', 'send'] as const
 
-type DonationFormData = z.infer<typeof donationSchema>
+const PILLARS = [
+  { id: 'pathwayAbroad', to: '/programs', eyebrow: 'donate.uses.first' },
+  { id: 'inCountryGrowth', to: '/in-country', eyebrow: 'donate.uses.second' },
+] as const
 
 const stagger = (delay: number) => ({
   initial: { opacity: 0, y: 28 },
@@ -31,247 +28,112 @@ export default function DonatePage() {
   return (
     <>
       <DonateHeroSection />
-      <DonateFormSection />
-      <ImpactSection />
+      <GiveSection />
+      <UsesSection />
     </>
   )
 }
 
 function DonateHeroSection() {
+  const { t } = useTranslation()
+
   return (
-    <section className="bg-brand py-40 px-6 text-center">
-      <div className="max-w-3xl mx-auto">
+    <section className="relative py-40 px-6 text-center overflow-hidden">
+      <video
+        className="absolute inset-0 w-full h-full object-cover"
+        src={heroBg}
+        autoPlay
+        muted
+        loop
+        playsInline
+        aria-hidden="true"
+      />
+      <div className="absolute inset-0 bg-navy/60" />
+      <div className="relative z-10 max-w-3xl mx-auto">
         <motion.span
-          className="inline-block text-xs font-semibold uppercase tracking-widest text-white/50 mb-6"
+          className="inline-block text-xs font-semibold uppercase tracking-widest text-white/40 mb-6"
           {...stagger(0.1)}
         >
-          Donate
+          {t('donate.hero.eyebrow')}
         </motion.span>
         <motion.h1
           className="font-display font-extrabold text-5xl md:text-6xl text-white mb-6 leading-tight"
           {...stagger(0.3)}
         >
-          Fund a nurse's future
+          {t('donate.hero.title')}
         </motion.h1>
-        <motion.p
-          className="text-white/80 text-xl leading-relaxed"
-          {...stagger(0.5)}
-        >
-          Your donation supports internationally educated nurses pursuing U.S. licensure, and funds nursing education grants in low-income countries.
+        <motion.p className="text-white/70 text-xl leading-relaxed" {...stagger(0.5)}>
+          {t('donate.hero.subtitle')}
         </motion.p>
       </div>
     </section>
   )
 }
 
-function DonateFormSection() {
-  const [isSubmitted, setIsSubmitted] = useState(false)
-  const [selectedPreset, setSelectedPreset] = useState<number | null>(50)
-
-  const {
-    register,
-    handleSubmit,
-    setValue,
-    watch,
-    formState: { errors, isSubmitting },
-  } = useForm<DonationFormData>({
-    resolver: zodResolver(donationSchema),
-    defaultValues: { amount: 50, isMonthly: false },
-  })
-
-  const isMonthly = watch('isMonthly')
-
-  const handlePresetSelect = (amount: number) => {
-    setSelectedPreset(amount)
-    setValue('amount', amount, { shouldValidate: true })
-  }
-
-  const handleCustomAmount = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setSelectedPreset(null)
-    const val = parseFloat(e.target.value)
-    setValue('amount', isNaN(val) ? 0 : val, { shouldValidate: true })
-  }
-
-  const handleFormSubmit = async (_data: DonationFormData) => {
-    await new Promise<void>((resolve) => setTimeout(resolve, 800))
-    setIsSubmitted(true)
-  }
-
-  if (isSubmitted) {
-    return (
-      <section className="py-20 bg-white">
-        <div className="max-w-xl mx-auto px-6 text-center">
-          <div className="w-16 h-16 rounded-full bg-green/10 flex items-center justify-center mx-auto mb-6">
-            <svg className="w-8 h-8 text-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
-            </svg>
-          </div>
-          <h2 className="font-display font-bold text-navy text-3xl mb-3">Thank you!</h2>
-          <p className="text-muted text-lg">
-            Your generosity directly supports nurses on their validation journey and funds education grants worldwide. A receipt has been sent to your email.
-          </p>
-        </div>
-      </section>
-    )
-  }
+function GiveSection() {
+  const { t } = useTranslation()
 
   return (
-    <section className="py-20 bg-white">
+    <section className="py-24 bg-white">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
           <FadeIn>
             <div>
-              <SectionHeader align="left" eyebrow="Make a Gift" title="Your donation at work" />
-              <div className="space-y-5 text-dark/70 leading-relaxed mb-8">
-                <p>
-                  GNF is a 501(c)(3) nonprofit. Every dollar donated goes directly toward supporting nurses through the validation process and funding nursing education in low-income countries.
+              <SectionHeader
+                align="left"
+                eyebrow={t('donate.give.eyebrow')}
+                title={t('donate.give.title')}
+              />
+              <p className="text-dark/70 leading-relaxed">{t('donate.give.paragraph')}</p>
+              <div
+                className="mt-6 flex items-start gap-3 border-l-4 border-brand bg-brand/5 rounded-r-lg px-4 py-3"
+                role="note"
+              >
+                <Info className="w-5 h-5 shrink-0 text-brand mt-0.5" aria-hidden="true" />
+                <p className="text-sm text-navy leading-relaxed">
+                  <span className="font-bold">{t('donate.give.disclaimerTitle')}: </span>
+                  {t('donate.give.disclaimer')}
                 </p>
-                <p>Your gift is tax-deductible to the fullest extent of the law.</p>
               </div>
-              <div className="space-y-4">
-                {[
-                  { amount: '$25', impact: 'Covers one month of Flo AI assistant access for a nurse' },
-                  { amount: '$50', impact: 'Contributes to English prep materials for a non-English-speaking nurse' },
-                  { amount: '$100', impact: 'Supports one CGFNS application fee offset for a qualifying nurse' },
-                  { amount: '$250', impact: 'Funds one education grant for a nursing student in a low-income country' },
-                ].map(({ amount, impact }) => (
-                  <div key={amount} className="flex items-start gap-4">
-                    <span className="bg-brand/10 text-brand text-xs font-bold px-2.5 py-1 rounded-md shrink-0 mt-0.5">
-                      {amount}
+              <ol className="mt-8 space-y-5">
+                {GIVING_STEPS.map((step, index) => (
+                  <li key={step} className="flex items-start gap-4">
+                    <span className="font-display font-bold text-brand text-2xl leading-none w-6 shrink-0">
+                      {index + 1}
                     </span>
-                    <p className="text-sm text-dark/70">{impact}</p>
-                  </div>
+                    <div>
+                      <p className="font-semibold text-navy text-sm">
+                        {t(`donate.give.steps.${step}.title` as TranslationKey)}
+                      </p>
+                      <p className="text-muted text-sm">
+                        {t(`donate.give.steps.${step}.text` as TranslationKey)}
+                      </p>
+                    </div>
+                  </li>
                 ))}
-              </div>
+              </ol>
             </div>
           </FadeIn>
-
           <FadeIn delay={0.15}>
-            <div className="bg-neutral rounded-2xl p-8">
-              <form
-                onSubmit={handleSubmit(handleFormSubmit)}
-                className="space-y-6"
-                noValidate
-                aria-label="Donation form"
-              >
-                {/* Monthly toggle */}
-                <div className="flex items-center gap-3 bg-white rounded-xl p-1 border border-gray-200">
-                  <button
-                    type="button"
-                    onClick={() => setValue('isMonthly', false)}
-                    className={cn(
-                      'flex-1 py-2 rounded-lg text-sm font-semibold transition-all',
-                      !isMonthly ? 'bg-brand text-white shadow-sm' : 'text-muted hover:text-dark',
-                    )}
-                  >
-                    One-time
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setValue('isMonthly', true)}
-                    className={cn(
-                      'flex-1 py-2 rounded-lg text-sm font-semibold transition-all',
-                      isMonthly ? 'bg-brand text-white shadow-sm' : 'text-muted hover:text-dark',
-                    )}
-                  >
-                    Monthly
-                  </button>
-                </div>
-
-                {/* Preset amounts */}
-                <div>
-                  <label className="block text-sm font-medium text-dark mb-2">Select amount</label>
-                  <div className="grid grid-cols-5 gap-2 mb-3">
-                    {PRESET_AMOUNTS.map((amount) => (
-                      <button
-                        key={amount}
-                        type="button"
-                        onClick={() => handlePresetSelect(amount)}
-                        className={cn(
-                          'py-2.5 rounded-lg text-sm font-semibold border-2 transition-all',
-                          selectedPreset === amount
-                            ? 'border-brand bg-brand text-white'
-                            : 'border-gray-200 bg-white text-navy hover:border-brand/50',
-                        )}
-                      >
-                        ${amount}
-                      </button>
-                    ))}
-                  </div>
-                  <div className="relative">
-                    <span className="absolute left-4 top-1/2 -translate-y-1/2 text-muted text-sm" aria-hidden="true">$</span>
-                    <input
-                      type="number"
-                      min="1"
-                      step="1"
-                      placeholder="Other amount"
-                      className={cn(
-                        'w-full pl-8 pr-4 py-3 rounded-lg border text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent',
-                        errors.amount ? 'border-red-400' : 'border-gray-200',
-                      )}
-                      onChange={handleCustomAmount}
-                    />
-                  </div>
-                  {errors.amount && (
-                    <p className="mt-1.5 text-xs text-red-600" role="alert">{errors.amount.message}</p>
-                  )}
-                  <input type="hidden" {...register('amount', { valueAsNumber: true })} />
-                </div>
-
-                {/* Personal info */}
-                <div className="grid grid-cols-2 gap-4">
-                  <DonateField label="First name" error={errors.firstName?.message} htmlFor="donorFirstName">
-                    <input
-                      id="donorFirstName"
-                      type="text"
-                      autoComplete="given-name"
-                      className={inputClass(!!errors.firstName)}
-                      placeholder="Maria"
-                      {...register('firstName')}
-                    />
-                  </DonateField>
-                  <DonateField label="Last name" error={errors.lastName?.message} htmlFor="donorLastName">
-                    <input
-                      id="donorLastName"
-                      type="text"
-                      autoComplete="family-name"
-                      className={inputClass(!!errors.lastName)}
-                      placeholder="Santos"
-                      {...register('lastName')}
-                    />
-                  </DonateField>
-                </div>
-
-                <DonateField label="Email address" error={errors.email?.message} htmlFor="donorEmail">
-                  <input
-                    id="donorEmail"
-                    type="email"
-                    autoComplete="email"
-                    className={inputClass(!!errors.email)}
-                    placeholder="maria@example.com"
-                    {...register('email')}
-                  />
-                </DonateField>
-
-                <DonateField label="Leave a message (optional)" htmlFor="donorMessage">
-                  <textarea
-                    id="donorMessage"
-                    rows={3}
-                    className={cn(inputClass(false), 'resize-none')}
-                    placeholder="Why you support GNF's mission…"
-                    {...register('message')}
-                  />
-                </DonateField>
-
-                <Button type="submit" variant="primary" size="lg" className="w-full" isLoading={isSubmitting}>
-                  {isMonthly ? 'Give Monthly' : 'Donate Now'}
-                </Button>
-
-                <p className="text-xs text-muted text-center">
-                  GNF is a 501(c)(3) nonprofit. Your donation is tax-deductible. Secure payment processing.
-                </p>
-              </form>
-            </div>
+            <figure className="mx-auto w-full max-w-xs text-center">
+              <div className="relative p-6">
+                <span className="absolute left-0 top-0 w-7 h-7 border-l-2 border-t-2 border-brand rounded-tl-md" aria-hidden="true" />
+                <span className="absolute right-0 top-0 w-7 h-7 border-r-2 border-t-2 border-brand rounded-tr-md" aria-hidden="true" />
+                <span className="absolute left-0 bottom-0 w-7 h-7 border-l-2 border-b-2 border-brand rounded-bl-md" aria-hidden="true" />
+                <span className="absolute right-0 bottom-0 w-7 h-7 border-r-2 border-b-2 border-brand rounded-br-md" aria-hidden="true" />
+                <img
+                  src={zelleQr}
+                  alt={t('donate.give.qrAlt')}
+                  className="block w-full h-auto mix-blend-multiply"
+                />
+              </div>
+              <figcaption className="mt-5">
+                <p className="font-display font-bold text-navy">{t('donate.give.scan')}</p>
+                <p className="text-muted text-sm mt-1">Zelle® · Sabrina Elias</p>
+                <p className="text-muted text-sm mt-4">{t('donate.give.phoneLabel')}</p>
+                <CopyPhone />
+              </figcaption>
+            </figure>
           </FadeIn>
         </div>
       </div>
@@ -279,65 +141,105 @@ function DonateFormSection() {
   )
 }
 
-function ImpactSection() {
+function CopyPhone() {
+  const { t } = useTranslation()
+  const [copied, setCopied] = useState(false)
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+
+  useEffect(() => () => clearTimeout(timer.current), [])
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(PHONE_NUMBER)
+    } catch {
+      const field = document.createElement('textarea')
+      field.value = PHONE_NUMBER
+      field.setAttribute('readonly', '')
+      field.style.position = 'fixed'
+      field.style.opacity = '0'
+      document.body.appendChild(field)
+      field.select()
+      document.execCommand('copy')
+      document.body.removeChild(field)
+    }
+    setCopied(true)
+    clearTimeout(timer.current)
+    timer.current = setTimeout(() => setCopied(false), 2400)
+  }
+
   return (
-    <section className="py-20 bg-neutral">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
+    <>
+      <div className="mt-1 inline-flex items-center gap-2">
+        <span className="font-display font-bold text-navy">{PHONE_NUMBER}</span>
+        <button
+          type="button"
+          onClick={handleCopy}
+          aria-label={t('donate.give.copyPhone')}
+          title={t('donate.give.copyPhone')}
+          className="p-1.5 rounded-full text-muted hover:text-brand hover:bg-brand/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+        >
+          {copied ? <Check className="w-4 h-4 text-green" aria-hidden="true" /> : <Copy className="w-4 h-4" aria-hidden="true" />}
+        </button>
+      </div>
+      <div className="fixed inset-x-0 bottom-8 z-50 flex justify-center px-6 pointer-events-none" role="status" aria-live="polite">
+        <AnimatePresence>
+          {copied && (
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 16 }}
+              transition={{ duration: 0.25, ease: [0.25, 0.1, 0.25, 1] }}
+              className="flex items-center gap-3 rounded-full bg-navy pl-3 pr-5 py-2.5 text-sm font-medium text-white shadow-lg shadow-navy/20"
+            >
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand">
+                <Check className="h-3.5 w-3.5 text-white" aria-hidden="true" />
+              </span>
+              {t('donate.give.phoneCopied')}
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </>
+  )
+}
+
+function UsesSection() {
+  const { t } = useTranslation()
+
+  return (
+    <section className="py-20 bg-neutral m-5 rounded-lg">
+      <div className="max-w-5xl mx-auto px-6 md:px-12">
         <FadeIn>
           <SectionHeader
-            eyebrow="Our Commitment"
-            title="How your gift is used"
-            subtitle="Every dollar is allocated with care and transparency."
+            eyebrow={t('donate.uses.eyebrow')}
+            title={t('donate.uses.title')}
+            subtitle={t('donate.uses.subtitle')}
           />
         </FadeIn>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {[
-            { percent: '60%', label: 'Programs & Services', desc: 'Directly funding nurse support, community tools, and educational resources.', color: 'bg-brand' },
-            { percent: '25%', label: 'In-Country Grants', desc: 'Education grants for nursing students in low-income countries globally.', color: 'bg-green' },
-            { percent: '15%', label: 'Operations', desc: 'Technology infrastructure, compliance, and organizational sustainability.', color: 'bg-navy' },
-          ].map(({ percent, label, desc, color }, i) => (
-            <FadeIn key={label} delay={i * 0.1}>
-              <div className="bg-white rounded-2xl p-8 text-center">
-                <div className={cn('w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4', color)}>
-                  <span className="font-display font-bold text-white text-lg">{percent}</span>
-                </div>
-                <h3 className="font-display font-bold text-navy text-lg mb-2">{label}</h3>
-                <p className="text-muted text-sm leading-relaxed">{desc}</p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {PILLARS.map(({ id, to, eyebrow }, i) => (
+            <FadeIn key={id} delay={i * 0.1}>
+              <div className="bg-white rounded-2xl p-8 h-full flex flex-col">
+                <span className="text-xs font-semibold uppercase tracking-widest text-brand mb-3">
+                  {t(eyebrow as TranslationKey)}
+                </span>
+                <h3 className="font-display font-bold text-navy text-xl mb-3">
+                  {t(`home.programs.${id}.title` as TranslationKey)}
+                </h3>
+                <p className="text-dark/70 text-sm leading-relaxed mb-6">
+                  {t(`home.programs.${id}.description` as TranslationKey)}
+                </p>
+                <Link
+                  to={to}
+                  className="mt-auto text-sm font-semibold text-brand hover:underline"
+                >
+                  {t('common.learnMore')} →
+                </Link>
               </div>
             </FadeIn>
           ))}
         </div>
       </div>
     </section>
-  )
-}
-
-type DonateFieldProps = {
-  label: string
-  error?: string
-  htmlFor: string
-  children: React.ReactNode
-}
-
-function DonateField({ label, error, htmlFor, children }: DonateFieldProps) {
-  return (
-    <div>
-      <label htmlFor={htmlFor} className="block text-sm font-medium text-dark mb-1.5">
-        {label}
-      </label>
-      {children}
-      {error && (
-        <p className="mt-1.5 text-xs text-red-600" role="alert">{error}</p>
-      )}
-    </div>
-  )
-}
-
-function inputClass(hasError: boolean): string {
-  return cn(
-    'w-full px-4 py-3 rounded-lg border text-sm text-dark bg-white',
-    'focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent',
-    'placeholder:text-muted/60 transition-colors',
-    hasError ? 'border-red-400' : 'border-gray-200 hover:border-gray-300',
   )
 }

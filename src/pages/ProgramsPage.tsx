@@ -7,13 +7,7 @@ import AudienceSelector from '../features/journey/AudienceSelector'
 import JourneyMap from '../features/journey/JourneyMap'
 import FadeIn from '../components/FadeIn/FadeIn'
 import { useTranslation } from '../hooks/useTranslation'
-import {
-  ecosystemBodyKey,
-  ecosystemHeadingKey,
-  inCountryHighlightDescKey,
-  inCountryHighlightLabelKey,
-  IN_COUNTRY_HIGHLIGHT_KEYS,
-} from '../i18n/programsKeys'
+import { ecosystemBodyKey, ecosystemHeadingKey } from '../i18n/programsKeys'
 import type { AudienceType } from '../types/journey'
 
 const stagger = (delay: number) => ({
@@ -23,15 +17,9 @@ const stagger = (delay: number) => ({
 })
 
 const ECOSYSTEM_FEATURES = [
+  { id: 'medical-terminology', icon: BookOpen },
   { id: 'community', icon: Users },
   { id: 'flo', icon: Bot },
-  { id: 'medical-terminology', icon: BookOpen },
-] as const
-
-const IN_COUNTRY_HIGHLIGHTS = [
-  IN_COUNTRY_HIGHLIGHT_KEYS.educationGrants,
-  IN_COUNTRY_HIGHLIGHT_KEYS.programDevelopment,
-  IN_COUNTRY_HIGHLIGHT_KEYS.missionFunded,
 ] as const
 
 export default function ProgramsPage() {
@@ -41,7 +29,6 @@ export default function ProgramsPage() {
       <AudienceSelectorSection />
       <JourneyMapSection />
       <EcosystemSection />
-      <InCountrySection />
     </>
   )
 }
@@ -159,53 +146,4 @@ function EcosystemSection() {
       </div>
     </section>
   )
-}
-
-function InCountrySection() {
-  const { t } = useTranslation()
-
-  return (
-    <section className="py-20 bg-green/5 border-t-4 border-green m-5 rounded-lg">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-          <FadeIn>
-            <div>
-              <span className="inline-block text-xs font-semibold uppercase tracking-widest text-green mb-4">
-                {t('programs.inCountry.eyebrow')}
-              </span>
-              <h2 className="font-display font-bold text-3xl md:text-4xl text-navy mb-5 leading-tight">
-                {t('programs.inCountry.title')}
-              </h2>
-              <p className="text-dark/70 leading-relaxed text-lg mb-6">
-                {t('programs.inCountry.description')}
-              </p>
-              <p className="text-dark/60 leading-relaxed">
-                {t('programs.inCountry.secondaryDescription')}
-              </p>
-            </div>
-          </FadeIn>
-          <FadeIn delay={0.15}>
-            <div className="bg-white rounded-2xl p-8 border border-green/20">
-              <div className="space-y-5">
-                {IN_COUNTRY_HIGHLIGHTS.map((id) => (
-                  <div key={id} className="flex items-start gap-4">
-                    <div className="w-8 h-8 rounded-full bg-green/10 flex items-center justify-center shrink-0 mt-0.5">
-                      <svg className="w-4 h-4 text-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
-                      </svg>
-                    </div>
-                    <div>
-                      <p className="font-semibold text-navy text-sm">{t(inCountryHighlightLabelKey(id))}</p>
-                      <p className="text-muted text-sm">{t(inCountryHighlightDescKey(id))}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </FadeIn>
-        </div>
-      </div>
-    </section>
-  )
-}
-
+}

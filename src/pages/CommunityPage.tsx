@@ -4,7 +4,7 @@ import heroBg from '../assets/hero_background3.webm'
 import SocialIcon from '../components/SocialIcon/SocialIcon'
 import SectionHeader from '../components/SectionHeader/SectionHeader'
 import WaitlistForm from '../features/community/WaitlistForm'
-import FadeIn from '../components/FadeIn/FadeIn'
+import FadeIn from '../components/FadeIn/FadeIn'
 import { useTranslation } from '../hooks/useTranslation'
 import {
   WAITLIST_BENEFIT_KEYS,

@@ -1,0 +1,2 @@
+- Build with `npm run build`, which runs `tsc -b` for type checking before `vite build`.
+- Lint with `npm run lint`, which runs `oxlint`.
