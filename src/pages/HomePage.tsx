@@ -74,9 +74,11 @@ function HeroSection() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.65, ease: [0.25, 0.1, 0.25, 1] }}
         >
-          <Button variant="primary" size="lg" className="text-base">
-            {t('common.getStarted')}
-          </Button>
+          <Link to="/community">
+            <Button variant="primary" size="lg" className="text-base">
+              {t('common.getStarted')}
+            </Button>
+          </Link>
           <Link to="/programs">
             <Button
               variant="ghost"
@@ -150,13 +152,15 @@ function CtaBannerSection() {
           <p className="text-white/80 text-lg mb-10 max-w-xl mx-auto">
             {t('home.cta.subtitle')}
           </p>
-          <Button
-            variant="ghost"
-            size="lg"
-            className="text-base bg-white text-brand border-white hover:bg-brand hover:text-white hover:border-white"
-          >
-            {t('common.getStarted')}
-          </Button>
+          <Link to="/community">
+            <Button
+              variant="ghost"
+              size="lg"
+              className="text-base bg-white text-brand border-white hover:bg-brand hover:text-white hover:border-white"
+            >
+              {t('common.getStarted')}
+            </Button>
+          </Link>
         </FadeIn>
       </div>
     </section>

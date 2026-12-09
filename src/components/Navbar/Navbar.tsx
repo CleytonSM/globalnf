@@ -5,7 +5,6 @@ import logo from '../../assets/Logo Only Transparent (Vertical Square).png'
 import { useScrolled } from '../../hooks/useScrolled'
 import { useTranslation } from '../../hooks/useTranslation'
 import { NAV_LINKS } from '../../utils/constants'
-import Button from '../Button/Button'
 import LanguageSwitcher from '../LanguageSwitcher/LanguageSwitcher'
 import { cn } from '../../utils/cn'
 
@@ -89,9 +88,12 @@ export default function Navbar() {
           >
             {t('nav.donate')}
           </Link>
-          <Button variant="primary" size="sm" className="rounded-full">
+          <Link
+            to="/community"
+            className="inline-flex items-center justify-center rounded-full bg-brand px-4 py-2 text-sm text-white transition-all duration-200 hover:bg-brand-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand"
+          >
             {t('common.getStarted')}
-          </Button>
+          </Link>
         </div>
 
         {/* Mobile hamburger */}
@@ -156,9 +158,13 @@ export default function Navbar() {
             >
               {t('nav.donate')}
             </Link>
-            <Button variant="primary" size="md" className="w-full rounded-2xl">
+            <Link
+              to="/community"
+              onClick={handleMobileClose}
+              className="inline-flex w-full items-center justify-center rounded-2xl bg-brand px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-brand-dark"
+            >
               {t('common.getStarted')}
-            </Button>
+            </Link>
           </div>
 
           <LanguageSwitcher variant="mobile" isScrolled={isScrolled} />
