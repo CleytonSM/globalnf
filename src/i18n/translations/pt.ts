@@ -371,6 +371,7 @@ export const pt: TranslationDictionary = {
         submit: 'Entrar na Lista de Espera',
         disclaimer: 'Sem spam. Entraremos em contato apenas sobre acesso à comunidade e atualizações da GNF.',
         successTitle: 'Você está na lista!',
+        submitError: 'Algo deu errado e não conseguimos salvar seu cadastro. Tente novamente.',
         successMessage: 'Entraremos em contato assim que a comunidade abrir. Bem-vindo à GNF.',
         errors: {
           firstName: 'O nome é obrigatório',

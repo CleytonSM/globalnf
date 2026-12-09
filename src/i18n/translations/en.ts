@@ -369,6 +369,7 @@ export const en = {
         submit: 'Join the Waitlist',
         disclaimer: 'No spam. We\'ll only reach out about community access and GNF updates.',
         successTitle: 'You\'re on the list!',
+        submitError: "Something went wrong and we couldn't save your signup. Please try again.",
         successMessage: 'We\'ll reach out as soon as the community opens. Welcome to GNF.',
         errors: {
           firstName: 'First name is required',

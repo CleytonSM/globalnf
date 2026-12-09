@@ -1,10 +1,11 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import Button from '../../components/Button/Button'
 import { useTranslation } from '../../hooks/useTranslation'
 import { waitlistStatusKey } from '../../i18n/programsKeys'
+import { submitWaitlist } from '../../services/waitlist'
 import { cn } from '../../utils/cn'
 
 type WaitlistFormData = {
@@ -24,6 +25,8 @@ const STATUS_OPTIONS = [
 
 export default function WaitlistForm() {
   const [isSubmitted, setIsSubmitted] = useState(false)
+  const [submitError, setSubmitError] = useState(false)
+  const honeypotRef = useRef<HTMLInputElement>(null)
   const { t } = useTranslation()
 
   const waitlistSchema = useMemo(
@@ -48,9 +51,19 @@ export default function WaitlistForm() {
     resolver: zodResolver(waitlistSchema),
   })
 
-  const handleFormSubmit = async (_data: WaitlistFormData) => {
-    await new Promise<void>((resolve) => setTimeout(resolve, 800))
-    setIsSubmitted(true)
+  const handleFormSubmit = async (data: WaitlistFormData) => {
+    // Bots fill the hidden field; pretend it worked without contacting the list.
+    if (honeypotRef.current?.value) {
+      setIsSubmitted(true)
+      return
+    }
+    setSubmitError(false)
+    try {
+      await submitWaitlist(data)
+      setIsSubmitted(true)
+    } catch {
+      setSubmitError(true)
+    }
   }
 
   if (isSubmitted) {
@@ -147,9 +160,20 @@ export default function WaitlistForm() {
         </select>
       </FieldWrapper>
 
+      <div className="absolute -left-[9999px]" aria-hidden="true">
+        <label htmlFor="waitlistWebsite">Website</label>
+        <input ref={honeypotRef} id="waitlistWebsite" name="website" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
+
       <Button type="submit" variant="primary" size="lg" className="w-full" isLoading={isSubmitting}>
         {t('community.waitlist.form.submit')}
       </Button>
+
+      {submitError && (
+        <p className="text-sm text-red-600 text-center" role="alert">
+          {t('community.waitlist.form.submitError')}
+        </p>
+      )}
 
       <p className="text-xs text-muted text-center">{t('community.waitlist.form.disclaimer')}</p>
     </form>
